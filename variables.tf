@@ -28,6 +28,10 @@ Optional:
             - sampling_percentage (required)
         - session_config (optional, block):
             - session_timeout_minutes (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -64,6 +68,11 @@ EOT
         session_timeout_minutes = number
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
